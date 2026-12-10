@@ -25,9 +25,8 @@ var LINKS = {
    server to hide it behind, so there is nowhere else it could live.
    To revoke it, create a new key at web3forms.com and replace this line.
 
-   >>> PASTE YOUR WEB3FORMS ACCESS KEY BETWEEN THE QUOTES BELOW <<<
-   Everything else is wired; this is the only line left to fill. */
-var FORM_KEY = '';
+   Replace this value with a new key from web3forms.com to rotate it. */
+var FORM_KEY = '43e0b9bc-2d57-4640-b54b-0176eb0d084f';
 
 /* ---------- wire every link from the config above ---------- */
 (function(){
