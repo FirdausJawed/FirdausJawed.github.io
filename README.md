@@ -4,7 +4,7 @@
 
 **Personal portfolio — [Firdaus Jawed](https://www.linkedin.com/in/firdaus-jawed/), Software Engineer**
 
-A single hand-written HTML page. No framework, no build step, no dependencies.
+A hand-written static site — four pages, shared CSS and JS. No framework, no build step, no dependencies.
 
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live-ff2233?style=flat-square)](https://firdausjawed.github.io/)
 ![HTML](https://img.shields.io/badge/HTML-single%20file-white?style=flat-square)
@@ -66,7 +66,12 @@ Total payload: one HTML file, one JPEG, one PDF.
 
 ```
 .
-├── index.html                 # the entire site — markup, CSS, JS
+├── index.html                 # home — hero, about, experience, previews, contact
+├── work.html                  # all six capabilities + all five projects
+├── writing.html               # all nine articles, grouped by topic
+├── products.html              # the four Gumroad products
+├── styles.css                 # shared stylesheet
+├── app.js                     # shared behaviour, guarded per page
 ├── firdaus.jpg                # portrait, also the social-card image
 ├── Firdaus_Jawed_Resume.pdf   # served by the résumé viewer's download button
 ├── preview.png                # screenshot used in this README

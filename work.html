@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Firdaus Jawed</title>
+<meta name="claude:search" content="Full list of engineering work by Firdaus Jawed: six capability areas covering LLM content pipelines, vector search, ranking, agents, distributed backends and test automation, plus five projects including InterviewAI, a customer support RAG system, a personal knowledge agent, a spam classifier and a movie recommender. Dark page on near-black with a red accent and tilting cards. Part of a software engineer's portfolio site.">
+<meta name="description" content="Every project and capability — LLM pipelines, vector search, ranking, agents and distributed backends.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='800' fill='%23ff2233' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cur"></div><div id="curr"></div>
+<header id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span><b>Firdaus</b> Jawed</span></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Experience</a>
+      <a href="work.html">Work</a>
+      <a href="writing.html">Writing</a>
+      <a href="products.html">Products</a>
+      <a href="index.html#credentials">Credentials</a>
+    </nav>
+    <a class="navcta" href="index.html#contact">Get in touch</a>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to home</a>
+    <h1>Work</h1>
+    <p>Six capability areas and five projects. Systems with failure modes I can name, measure and defend in a design review.</p>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <div class="sechead"><span class="num">01</span><h2>What I build</h2></div>
+    <p class="secsub">What I'm actually paid to do, and what I practise on my own time.</p>
+    <div class="cards">
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">LLM</div><h3>LLM content pipelines</h3><p>Turning three incompatible supplier feeds into one structured hotel record — schema design, extraction prompts, validation gates and the human-review step that stays in the loop where the model is not reliable enough yet.</p><div class="chips"><span class="chip">structured extraction</span><span class="chip">prompt engineering</span><span class="chip">validation</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">VEC</div><h3>Vector search &amp; retrieval</h3><p>Elasticsearch dense-vector kNN with Cohere Embed v4, and blue/green index swaps so an embedding model can be replaced without taking search down — the deployment question most RAG tutorials skip.</p><div class="chips"><span class="chip">Elasticsearch kNN</span><span class="chip">embeddings</span><span class="chip">zero-downtime</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">RNK</div><h3>Ranking &amp; personalisation</h3><p>Cold-start ranking that scores on quality, location and conversion when you have no interaction history yet — then the path from heuristics to a learned model once the data arrives. Shipped under a 200 ms budget.</p><div class="chips"><span class="chip">cold start</span><span class="chip">ranking</span><span class="chip">latency budgets</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">AGT</div><h3>Agents &amp; RAG</h3><p>LangChain and LangGraph agent loops with tool routing, retrieval grounding and bounded retries. InterviewAI runs adaptive HLD follow-ups against a rubric rather than replaying a fixed question list.</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">OpenAI API</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">DST</div><h3>Distributed backends</h3><p>Java and Spring Boot services, Kafka, multithreading and caching, with 30+ Grafana and Prometheus metrics behind them — because a service you cannot observe at 1.2M concurrent users is a service you do not actually run.</p><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">observability</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">TST</div><h3>Test &amp; release automation</h3><p>API security test suites and Kubernetes environment promotion through Dev, Test and Prod in Python with Tavern and Allure — the work that took 60–70% out of release testing time at Oracle.</p><div class="chips"><span class="chip">Python</span><span class="chip">Tavern</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sechead"><span class="num">02</span><h2>Projects</h2></div>
+    <p class="secsub">Built to learn the hard parts, then kept running because people use them.</p>
+    <div class="pgrid">
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">LLM Agent · 50 users</div><h3>InterviewAI</h3>
+        <p>An AI mock-interview agent that asks <b style="color:var(--white);font-weight:600">adaptive HLD follow-ups</b> based on what you just answered, then scores the answer against a rubric. Not a question bank — it conducts the round.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">OpenAI API</span><span class="chip">RAG</span><span class="chip">embeddings</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/InterviewAI" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">RAG System</div><h3>Customer Support RAG</h3>
+        <p>End-to-end retrieval chatbot with a Streamlit interface, cross-encoder reranking and confidence-gated fallback — plus a <b style="color:var(--white);font-weight:600">behavioural test suite</b> covering refusals, hallucination traps and out-of-scope queries, so regressions surface before users find them.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">embeddings</span><span class="chip">reranking</span><span class="chip">evals</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/CustomerSupportRAGProject" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">Agent</div><h3>Personal Knowledge Agent</h3>
+        <p>A retrieval agent over my own notes and study material — the testbed where I work out chunking, memory and tool routing before any of it goes near something that matters.</p>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">vector store</span><span class="chip">tool use</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/Personal-Knowledge-Agent" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">Classical ML</div><h3>Email &amp; SMS Spam Classifier</h3>
+        <p>Text preprocessing, feature extraction and model comparison on an imbalanced dataset — the exercise that turns precision-versus-recall from a metric you report into a decision you defend.</p>
+        <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">imbalanced data</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/Spam_Classifier" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">ML · Microsoft Engage 2023</div><h3>Movie Recommender</h3>
+        <p>Content-based recommender built with NLP, vectorisation and cosine similarity, deployed on Streamlit — the first recommendation system I built, three years before shipping one in production at Paytm.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">Streamlit</span></div>
+      </div></div>
+    </div>
+    <a class="more" href="index.html#contact">Talk to me about this work →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Firdaus Jawed · Bengaluru</span>
+    <span class="mono"><a data-link="github" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
