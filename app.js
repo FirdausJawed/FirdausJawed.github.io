@@ -15,10 +15,18 @@ var LINKS = {
   resume:   'Firdaus_Jawed_Resume.pdf',
   gumroad:  'https://firdaus367.gumroad.com/'
 };
-/* Contact form delivery. Paste ONE of:
-     - a Web3Forms access key (a UUID) from web3forms.com — fastest, no account
-     - a full Formspree URL, https://formspree.io/f/xxxxxxx
-   Which one it is is detected automatically. Empty = copy-to-clipboard fallback. */
+/* Contact form delivery. Accepts a Web3Forms access key or a full Formspree URL;
+   the provider is detected from the value's shape.
+
+   This is a PUBLIC form id, not a secret. Web3Forms states so on the key's own
+   page: it is designed to live in client-side code. It can do exactly one
+   thing — post a message to this form, which is delivered to the owner's
+   inbox. It grants no account access and reads nothing. A static site has no
+   server to hide it behind, so there is nowhere else it could live.
+   To revoke it, create a new key at web3forms.com and replace this line.
+
+   >>> PASTE YOUR WEB3FORMS ACCESS KEY BETWEEN THE QUOTES BELOW <<<
+   Everything else is wired; this is the only line left to fill. */
 var FORM_KEY = '';
 
 /* ---------- wire every link from the config above ---------- */
@@ -358,20 +366,36 @@ var FORM_KEY = '';
       (d.get('company')?' ('+d.get('company')+')':'')+
       '\n\n'+(d.get('message')||'')+'\n\n— '+(d.get('name')||'')+'\n'+(d.get('email')||'');
   }
-  function say(html){ out.innerHTML=html; out.classList.add('on'); }
+  /* say() builds nodes instead of parsing HTML. `lead` is ours and bold;
+     `rest` and `detail` may contain text from the form provider, so they go
+     in as text nodes and can never execute. */
+  function say(lead, rest, detail){
+    out.textContent='';
+    var b=document.createElement('b'); b.textContent=lead; out.appendChild(b);
+    if(rest) out.appendChild(document.createTextNode(' '+rest));
+    if(detail){
+      var code=document.createElement('code');
+      code.style.cssText='color:var(--red);word-break:break-word';
+      code.textContent=String(detail).slice(0,200);
+      out.appendChild(document.createTextNode(' ('));
+      out.appendChild(code);
+      out.appendChild(document.createTextNode(')'));
+    }
+    out.classList.add('on');
+  }
 
   var embedded=(function(){try{return window.top!==window.self}catch(err){return true}})();
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!form.checkValidity()){ say('<b>Check the form.</b> Name, a valid email and a message are all required.'); return; }
-    if(form.querySelector('[name=botcheck]').checked){ form.reset(); say('<b>Thanks.</b>'); return; }
+    if(!form.checkValidity()){ say('Check the form.','Name, a valid email and a message are all required.'); return; }
+    if(form.querySelector('[name=botcheck]').checked){ form.reset(); say('Thanks.'); return; }
     if(!FORM_KEY){
-      say('<b>The form is not connected yet.</b> Use “Copy as email text” and send it to <b>'+addr()+'</b>, or click the email row.');
+      say('The form is not connected yet.','Use “Copy as email text” and send it to '+addr()+', or click the email row.');
       return;
     }
     if(embedded){
-      say('<b>The form can’t submit from an embedded preview</b> — the frame blocks outbound requests. It works on the live site. For now use “Copy as email text” and write to <b>'+addr()+'</b>.');
+      say('The form can’t submit from an embedded preview.','The frame blocks outbound requests; it works on the live site. For now use “Copy as email text” and write to '+addr()+'.');
       return;
     }
     var d=new FormData(form), btn=form.querySelector('button[type=submit]');
@@ -395,10 +419,10 @@ var FORM_KEY = '';
         return r.json().catch(function(){ return {success:r.ok}; }).then(function(j){
           if(!r.ok||j.success===false) throw new Error(j.message||('HTTP '+r.status));
           form.reset();
-          say('<b>Message sent.</b> It’s in Firdaus’s inbox — expect a reply within a day or two.');
+          say('Message sent.','It’s in Firdaus’s inbox — expect a reply within a day or two.');
         });
       })
-      .catch(function(err){ say('<b>That didn’t send ('+err.message+').</b> Use “Copy as email text” and write to '+addr()+' directly.'); })
+      .catch(function(err){ say('That didn’t send.','Use “Copy as email text” and write to '+addr()+' directly.',err&&err.message); })
       .finally(function(){ btn.disabled=false; btn.textContent='Send message →'; });
   });
 
@@ -407,7 +431,7 @@ var FORM_KEY = '';
     try{
       navigator.clipboard.writeText(compose()).then(function(){
         b.textContent='Copied'; setTimeout(function(){b.textContent='Copy as email text';},1800);
-      },function(){ say('<b>Copy was blocked by the browser.</b> Write to '+addr()+' directly.'); });
-    }catch(e){ say('<b>Copy is unavailable here.</b> Write to '+addr()+' directly.'); }
+      },function(){ say('Copy was blocked by the browser.','Write to '+addr()+' directly.'); });
+    }catch(e){ say('Copy is unavailable here.','Write to '+addr()+' directly.'); }
   });
 })();
