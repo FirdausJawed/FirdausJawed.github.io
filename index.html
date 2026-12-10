@@ -532,6 +532,7 @@ h1.name span{color:var(--red)}
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-co">Company / role</label><input id="f-co" name="company" type="text"></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
           <button class="btn red" type="submit" style="cursor:pointer;font-family:inherit">Send message →</button>
           <button class="copybtn" type="button" id="copymsg">Copy as email text</button>
@@ -706,7 +707,11 @@ var LINKS = {
   resume:   'Firdaus_Jawed_Resume.pdf',
   gumroad:  'https://firdaus367.gumroad.com/'
 };
-var FORM_ENDPOINT = '';  /* <- Formspree URL: https://formspree.io/f/xxxxxxx */
+/* Contact form delivery. Paste ONE of:
+     - a Web3Forms access key (a UUID) from web3forms.com — fastest, no account
+     - a full Formspree URL, https://formspree.io/f/xxxxxxx
+   Which one it is is detected automatically. Empty = copy-to-clipboard fallback. */
+var FORM_KEY = '';
 
 /* ---------- wire every link from the config above ---------- */
 (function(){
@@ -1006,19 +1011,45 @@ var FORM_ENDPOINT = '';  /* <- Formspree URL: https://formspree.io/f/xxxxxxx */
   }
   function say(html){ out.innerHTML=html; out.classList.add('on'); }
 
+  var embedded=(function(){try{return window.top!==window.self}catch(err){return true}})();
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!form.checkValidity()){ say('<b>Check the form.</b> Name, a valid email and a message are all required.'); return; }
-    if(!FORM_ENDPOINT){
-      say('<b>The form backend is not connected yet.</b> Until it is, use “Copy as email text” and send it to <b>'+addr()+'</b> — or click the email row on the right.');
+    if(form.querySelector('[name=botcheck]').checked){ form.reset(); say('<b>Thanks.</b>'); return; }
+    if(!FORM_KEY){
+      say('<b>The form is not connected yet.</b> Use “Copy as email text” and send it to <b>'+addr()+'</b>, or click the email row.');
       return;
     }
-    var btn=form.querySelector('button[type=submit]');
+    if(embedded){
+      say('<b>The form can’t submit from an embedded preview</b> — the frame blocks outbound requests. It works on the live site. For now use “Copy as email text” and write to <b>'+addr()+'</b>.');
+      return;
+    }
+    var d=new FormData(form), btn=form.querySelector('button[type=submit]');
     btn.disabled=true; btn.textContent='Sending…';
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status);
-        form.reset(); say('<b>Message delivered.</b> Expect a reply within a day or two.'); })
-      .catch(function(err){ say('<b>That did not send ('+err.message+').</b> Use “Copy as email text” and write to '+addr()+' directly.'); })
+
+    var req = /^https?:/.test(FORM_KEY)
+      ? fetch(FORM_KEY,{method:'POST',headers:{'Accept':'application/json'},body:d})
+      : fetch('https://api.web3forms.com/submit',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({
+            access_key:FORM_KEY,
+            subject:'Portfolio enquiry from '+(d.get('name')||'someone'),
+            from_name:'firdausjawed.github.io',
+            name:d.get('name'), email:d.get('email'),
+            company:d.get('company')||'—', message:d.get('message')
+          })
+        });
+
+    req.then(function(r){
+        return r.json().catch(function(){ return {success:r.ok}; }).then(function(j){
+          if(!r.ok||j.success===false) throw new Error(j.message||('HTTP '+r.status));
+          form.reset();
+          say('<b>Message sent.</b> It’s in Firdaus’s inbox — expect a reply within a day or two.');
+        });
+      })
+      .catch(function(err){ say('<b>That didn’t send ('+err.message+').</b> Use “Copy as email text” and write to '+addr()+' directly.'); })
       .finally(function(){ btn.disabled=false; btn.textContent='Send message →'; });
   });
 

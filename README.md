@@ -80,11 +80,22 @@ Everything configurable lives in one block at the top of the `<script>`:
 ```js
 var CONTACT = { email: '…', phone: '…' };
 var LINKS   = { github, linkedin, medium, leetcode, resume, gumroad };
-var FORM_ENDPOINT = '';   // Formspree URL; empty = copy-to-clipboard fallback
+var FORM_KEY = '';        // Web3Forms access key OR Formspree URL; empty = copy fallback
 ```
 
 Any value left as `''` removes its row from the contact card rather than rendering a dead
 link. There is nothing else to wire.
+
+### Contact form
+
+`FORM_KEY` accepts either a [Web3Forms](https://web3forms.com) access key (a UUID — no
+account needed, the key arrives by email) or a full Formspree endpoint URL. The provider
+is detected from the value's shape. Both are safe to expose in client-side code; that is
+what they are designed for.
+
+The form carries a hidden `botcheck` honeypot, submits as JSON, surfaces the provider's
+own error message on failure, and falls back to copy-to-clipboard when no key is set. It
+never reports a message as sent unless the provider returned success.
 
 ## Running locally
 
