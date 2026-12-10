@@ -126,6 +126,53 @@ var FORM_KEY = '';
   fills.forEach(function(f){ io.observe(f); });
 })();
 
+/* ---------- project accordion: one open at a time, first open at rest ---------- */
+(function(){
+  var items=document.querySelectorAll('.accitem');
+  if(!items.length)return;
+  items.forEach(function(item){
+    var head=item.querySelector('.acchead');
+    head.addEventListener('click',function(){
+      var wasOpen=item.classList.contains('open');
+      items.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.acchead').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){ item.classList.add('open'); head.setAttribute('aria-expanded','true'); }
+    });
+  });
+})();
+
+/* ---------- product shelf: buttons + arrow keys drive a native scroller ---------- */
+(function(){
+  document.querySelectorAll('.shelfwrap').forEach(function(wrap){
+    var shelf=wrap.querySelector('.shelf');
+    var prev=wrap.querySelector('[data-shelf="prev"]');
+    var next=wrap.querySelector('[data-shelf="next"]');
+    if(!shelf)return;
+    function step(dir){
+      var card=shelf.querySelector('.cov');
+      var by=card?card.getBoundingClientRect().width+16:300;
+      shelf.scrollBy({left:dir*by,behavior:'smooth'});
+    }
+    function sync(){
+      var max=shelf.scrollWidth-shelf.clientWidth-2;
+      wrap.classList.toggle('static', max<=0);   // nothing to scroll: hide the arrows
+      if(prev) prev.disabled = shelf.scrollLeft<=2;
+      if(next) next.disabled = shelf.scrollLeft>=max;
+    }
+    prev&&prev.addEventListener('click',function(){step(-1)});
+    next&&next.addEventListener('click',function(){step(1)});
+    shelf.addEventListener('scroll',sync,{passive:true});
+    shelf.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+      if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    });
+    addEventListener('resize',sync,{passive:true});
+    sync();
+  });
+})();
+
 /* ---------- code window tabs ---------- */
 (function(){
   var tabs=document.querySelectorAll('.cwtab');
