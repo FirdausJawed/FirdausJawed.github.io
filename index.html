@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firdaus Jawed</title>
+<meta name="claude:search" content="Personal engineering portfolio for Firdaus Jawed, a software engineer in Bengaluru moving from backend into AI engineering. Visitors read a career timeline across Flipkart, Oracle and Paytm, see LLM and recommendation projects, published technical writing, contest achievements, and send a message from a contact form. Dark site on near-black with a red accent, a rotating WebGL neural-lattice hero, a tilting portrait card and parallax cards. Resembles a senior software engineer's resume site or developer portfolio.">
+<meta name="description" content="Firdaus Jawed — software engineer in Bengaluru building LLM systems on a payments-scale backend. LLM content pipelines, vector search and recommendation services at Paytm, Oracle and Flipkart.">
+<meta name="author" content="Firdaus Jawed">
+<meta name="theme-color" content="#050506">
+<!-- Social preview. After deploying, set og:url and og:image to absolute URLs,
+     e.g. https://firdausjawed.github.io/ and https://firdausjawed.github.io/firdaus.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Firdaus Jawed — Software Engineer">
+<meta property="og:description" content="Building LLM systems on a backend that already carries load. Paytm · Oracle · Flipkart.">
+<meta property="og:image" content="firdaus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firdaus Jawed — Software Engineer">
+<meta name="twitter:description" content="Building LLM systems on a backend that already carries load. Paytm · Oracle · Flipkart.">
+<meta name="twitter:image" content="firdaus.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='800' fill='%23ff2233' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+/* Layout: editorial scroll on near-black; red carries signal only. Depth via WebGL lattice + layered Z-parallax. */
+:root{
+  --ink:#050506; --surface:#0b0b0e; --surface-2:#111116; --line:#1d1d24;
+  --red:#ff2233; --red-deep:#7a0c15; --white:#fff; --mute:#9b9ba6;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1140px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{background:var(--ink);color:var(--white);font-family:var(--display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:74px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:60;box-shadow:0 0 12px var(--red)}
+#cur,#curr{position:fixed;top:0;left:0;z-index:99;pointer-events:none;border-radius:50%;mix-blend-mode:difference}
+#cur{width:7px;height:7px;background:var(--red);margin:-3.5px 0 0 -3.5px}
+#curr{width:34px;height:34px;border:1px solid rgba(255,34,51,.55);margin:-17px 0 0 -17px;transition:width .2s,height .2s,margin .2s}
+#curr.big{width:58px;height:58px;margin:-29px 0 0 -29px}
+@media(hover:none),(pointer:coarse){#cur,#curr{display:none}}
+#nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,5,6,.72);border-bottom:1px solid var(--line)}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{font-family:var(--mono);font-size:14px;letter-spacing:.06em;display:flex;align-items:center;gap:9px}
+.brand b{font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);flex:none}
+#nav nav{display:flex;gap:24px;font-size:13.5px;color:var(--mute)}
+#nav nav a{position:relative;padding:4px 0;transition:color .2s}
+#nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--red);transition:right .25s}
+#nav nav a:hover{color:var(--white)}
+#nav nav a:hover::after{right:0}
+.navcta{font-size:13px;font-family:var(--mono);border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:border-color .2s,color .2s}
+.navcta:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:980px){#nav nav{display:none}}
+</style>
+<div id="progress"></div>
+<div id="cur"></div><div id="curr"></div>
+<header id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span><span><b>Firdaus</b> Jawed</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Experience</a>
+      <a href="#build">What I build</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#products">Products</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    <a class="navcta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<style>
+#top{position:relative;padding:148px 0 84px;border-bottom:1px solid var(--line);overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top .wrap{position:relative;z-index:2}
+#top::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 58% 24%,transparent 26%,rgba(5,5,6,.40) 60%,var(--ink) 100%);z-index:1;pointer-events:none}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);background:rgba(11,11,14,.6);padding:7px 14px;border-radius:999px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,34,51,.6)}50%{box-shadow:0 0 0 7px rgba(255,34,51,0)}}
+h1.name{font-size:clamp(44px,8.2vw,96px);font-weight:800;margin:26px 0 0;letter-spacing:-.045em}
+h1.name span{color:var(--red)}
+.tag{font-size:clamp(19px,2.6vw,29px);font-weight:500;max-width:20ch;margin-top:18px;line-height:1.25}
+.lede{color:var(--mute);max-width:62ch;margin-top:22px;font-size:16.5px}
+.lede b{color:var(--white);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:13px 22px;border-radius:7px;border:1px solid var(--line);transition:transform .18s,background .2s,border-color .2s,color .2s;will-change:transform}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#ff3d4a}
+.btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.hero-rail{display:flex;gap:14px;margin-top:40px;font-family:var(--mono);font-size:12px;color:var(--mute);flex-wrap:wrap}
+.hero-rail span{border-left:2px solid var(--red-deep);padding-left:10px}
+</style>
+<section id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="status"><span class="pulse"></span>Open to AI Engineer &amp; Forward Deployed roles</div>
+    <h1 class="name">Firdaus<br>Jawed<span>.</span></h1>
+    <p class="tag">I build LLM systems on a backend that already carries load.</p>
+    <p class="lede">Software engineer, 2.5 years across <b>Flipkart, Oracle and Paytm</b>. At Paytm I own the design of an <b>LLM content pipeline</b> and a <b>hotel recommendation service</b> — structured records for 30,000 hotels, cold-start ranking under 200&nbsp;ms, and a dense-vector kNN phase on Elasticsearch behind it. Backend taught me what breaks under load. I bring that to AI.</p>
+    <div class="cta">
+      <a class="btn red" href="#contact">Hire me →</a>
+      <a class="btn ghost" data-link="resume" target="_blank" rel="noopener">Download résumé</a>
+      <a class="btn ghost" data-link="github" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="hero-rail">
+      <span>Bengaluru, India</span><span>Software Engineer @ Paytm</span><span>Java · Python · LLMs · Elasticsearch</span>
+    </div>
+  </div>
+</section>
+
+<style>
+#metrics{border-bottom:1px solid var(--line);background:var(--surface)}
+#metrics .grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.metric{padding:28px 22px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric b{display:block;font-size:29px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric i{font-style:normal;color:var(--red)}
+.metric small{display:block;color:var(--mute);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+@media(max-width:880px){#metrics .grid{grid-template-columns:repeat(2,1fr)}.metric{border-bottom:1px solid var(--line)}.metric:nth-child(2n){border-right:0}}
+</style>
+<section id="metrics">
+  <div class="wrap"><div class="grid">
+    <div class="metric"><b>30,000</b><small>Hotels in the pipeline</small></div>
+    <div class="metric"><b>2<i>M+</i></b><small>Users served at Flipkart</small></div>
+    <div class="metric"><b>&lt;200<i>ms</i></b><small>Ranking response</small></div>
+    <div class="metric"><b>2222</b><small>LeetCode max rating</small></div>
+    <div class="metric"><b>1,800<i>+</i></b><small>DSA problems solved</small></div>
+  </div></div>
+</section>
+
+<style>
+#about{padding:84px 0;border-bottom:1px solid var(--line)}
+#about .two{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center}
+.stage{perspective:1100px;perspective-origin:50% 50%}
+.pcard{position:relative;transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.pframe{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.pframe img{width:100%;height:auto;filter:contrast(1.06) saturate(.92)}
+.pframe::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,34,51,.26),transparent 42%,rgba(5,5,6,.5)),radial-gradient(90% 70% at 80% 0%,rgba(255,34,51,.22),transparent 60%);transition:opacity .35s}
+.pcard:hover .pframe::after{opacity:.35}
+.pscan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(255,34,51,.3);border-radius:50%;pointer-events:none}
+.ring.a{width:104%;height:104%;margin:-52% 0 0 -52%;animation:spinA 18s linear infinite}
+.ring.b{width:112%;height:112%;margin:-56% 0 0 -56%;border-color:rgba(255,34,51,.15);animation:spinB 30s linear infinite}
+@keyframes spinA{from{transform:translateZ(-60px) rotateX(74deg) rotateZ(0)}to{transform:translateZ(-60px) rotateX(74deg) rotateZ(360deg)}}
+@keyframes spinB{from{transform:translateZ(-95px) rotateX(70deg) rotateY(22deg) rotateZ(360deg)}to{transform:translateZ(-95px) rotateX(70deg) rotateY(22deg) rotateZ(0)}}
+.badge{position:absolute;transform:translateZ(70px);background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:10px;padding:11px 15px;backdrop-filter:blur(8px);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.badge .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.badge .v{font-size:13.5px;font-weight:650;margin-top:3px;white-space:nowrap}
+.badge.b1{right:-26px;top:34px}
+.badge.b2{left:-30px;bottom:48px}
+#about h2{font-size:clamp(27px,4vw,40px);font-weight:700;margin-bottom:18px}
+#about p{color:var(--mute);font-size:16.5px;margin-bottom:14px;max-width:60ch}
+#about p b{color:var(--white);font-weight:600}
+.sig{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.sig span{font-family:var(--mono);font-size:11.5px;color:var(--mute);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+@media(max-width:900px){#about .two{grid-template-columns:1fr;gap:56px}.stage{max-width:300px;margin:0 auto}.badge.b1{right:-6px;top:22px}.badge.b2{left:-6px;bottom:34px}.badge .v{font-size:12.5px}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div class="two">
+      <div class="stage">
+        <div class="pcard" id="pcard">
+          <div class="ring a"></div><div class="ring b"></div>
+          <div class="pframe"><img src="firdaus.jpg" alt="Firdaus Jawed" width="820" height="820"><div class="pscan"></div></div>
+          <div class="badge b1"><div class="k">Now</div><div class="v">Paytm · Bengaluru</div></div>
+          <div class="badge b2"><div class="k">LeetCode</div><div class="v">Guardian · Top 1%</div></div>
+        </div>
+      </div>
+      <div>
+        <h2>I design the system before I write the service.</h2>
+        <p>At Paytm I wrote the HLD, the one-pager and the request-flow diagrams that went to <b>CTO-level design review</b> for the hotel recommendation system — then shipped the cold-start ranking that launched with it.</p>
+        <p>The pattern repeats: 16 recommendation features with a 20-member team at Flipkart, release testing cut by 60–70% at Oracle, an LLM pipeline at Paytm that removed 60% of manual content preparation. I like the problems where the design review is the hard part and the code is the consequence.</p>
+        <p>I write code with AI agents daily — Cursor and Claude — and keep ownership of the problem breakdown, the edge cases and the tests. That is the job I want next: <b>AI Engineer or Forward Deployed Engineer</b>, building LLM systems close to the people using them.</p>
+        <div class="sig"><span>B.Tech, NIT Patna</span><span>CGPA 8.74/10</span><span>2.5 yrs shipping</span><span>Writes on Medium</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:84px 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
+.sechead h2{font-size:clamp(27px,4vw,40px);font-weight:700}
+.sechead .num{font-family:var(--mono);font-size:12px;color:var(--red)}
+.secsub{color:var(--mute);max-width:64ch;margin-bottom:40px;font-size:16.5px}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--red),var(--red-deep) 55%,var(--line))}
+.job{position:relative;padding:0 0 42px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-30px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--red-deep)}
+.job.now::before{border-color:var(--red);box-shadow:0 0 12px var(--red)}
+.job .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.job h3{font-size:21px;font-weight:700;margin:8px 0 3px}
+.job h3 i{font-style:normal;color:var(--red)}
+.job .where{color:var(--mute);font-size:14px;margin-bottom:12px}
+.job ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;max-width:78ch}
+.job li{margin-bottom:8px}
+.job li b{color:var(--white);font-weight:600}
+</style>
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sechead"><span class="num">01</span><h2>Experience</h2></div>
+    <p class="secsub">Recommendations at e-commerce scale, security test automation on a cloud platform, and LLM systems in travel — in two and a half years.</p>
+    <div class="tl">
+      <div class="job now">
+        <div class="when">Jul 2026 — Present</div>
+        <h3>Software Engineer <i>·</i> Paytm <span style="color:var(--mute);font-size:14px;font-weight:400">(One97 Communications)</span></h3>
+        <div class="where">Bengaluru · Hotels</div>
+        <ul>
+          <li>Own <b>HLD and LLD decisions for an LLM content pipeline</b>, guiding implementation of structured hotel records from 3 supplier data types — cutting manual preparation by <b>60% across 30,000 hotels</b>.</li>
+          <li>Designed the <b>hotel recommendation and personalisation service</b> and shipped cold-start ranking for launch, scoring on quality, location and conversion with responses <b>under 200 ms</b>.</li>
+          <li>Designed the next phase on <b>Elasticsearch dense-vector kNN with Cohere Embed v4</b>, using blue/green index swaps so models upgrade without downtime.</li>
+          <li>Integrated the <b>Google Places API</b> to pull reviews into the enrichment pipeline, covering 85% of listed hotels.</li>
+          <li>Wrote the HLD, one-pager and request-flow diagrams for <b>CTO-level design review</b> of the recommendation system.</li>
+          <li>Built the wishlist backend for hotel search — add, remove and view APIs grouped by destination, responding <b>under 150 ms</b>.</li>
+          <li>Built PAN capture and 10% TCS collection on international bookings above ₹10 lakh for tax compliance.</li>
+          <li>Write code with AI agents (Cursor, Claude) while owning problem breakdown, design review, edge cases and testing.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Jan 2026 — Apr 2026</div>
+        <h3>Software Development Engineer 2 <i>·</i> Oracle</h3>
+        <div class="where">Oracle Cloud Infrastructure · Bengaluru</div>
+        <ul>
+          <li>Automated <b>API security testing</b> and Kubernetes environment promotion across Dev, Test and Prod in Python with Tavern and Allure — cutting release testing time by <b>60–70%</b>.</li>
+          <li>Used AI-assisted workflows for exception handling and unit tests, reducing debugging time by roughly <b>30–40%</b>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Jun 2024 — Dec 2025</div>
+        <h3>Software Development Engineer 1 <i>·</i> Flipkart</h3>
+        <div class="where">Recommendations · Bengaluru</div>
+        <ul>
+          <li>Shipped <b>16 recommendation features</b> for parent and child products in Java and Spring Boot with a 20-member team across Flipkart and Shopsy, improving recommendation accuracy by <b>20%</b>.</li>
+          <li>Built <b>5+ REST APIs behind 7+ widgets</b> serving <b>2M+ active users</b>.</li>
+          <li>Owned NFR monitoring as POC — added 30+ Grafana and Prometheus metrics and managed config changes keeping services stable at <b>1.2M+ concurrent users</b> during sales.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card,.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .25s,transform .25s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.card:hover,.proj:hover{border-color:#3d141b}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,34,51,.16),transparent 65%)}
+.card:hover .glare,.proj:hover .glare,.prod:hover .glare{opacity:1}
+.card .inner{padding:26px;transform:translateZ(26px)}
+.card h3{font-size:18px;font-weight:650;margin-bottom:10px}
+.card p{color:var(--mute);font-size:14.6px}
+.card .ic{width:34px;height:34px;border-radius:8px;border:1px solid var(--red-deep);display:grid;place-items:center;margin-bottom:16px;font-family:var(--mono);font-size:12px;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:11px;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+</style>
+<section class="sec" id="build">
+  <div class="wrap">
+    <div class="sechead"><span class="num">02</span><h2>What I build</h2></div>
+    <p class="secsub">Systems with failure modes I can name, measure and defend in a design review.</p>
+    <div class="cards">
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">LLM</div><h3>LLM content pipelines</h3><p>Turning three incompatible supplier feeds into one structured hotel record — schema design, extraction prompts, validation gates and the human-review step that stays in the loop where the model is not reliable enough yet.</p><div class="chips"><span class="chip">structured extraction</span><span class="chip">prompt engineering</span><span class="chip">validation</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">VEC</div><h3>Vector search &amp; retrieval</h3><p>Elasticsearch dense-vector kNN with Cohere Embed v4, and blue/green index swaps so an embedding model can be replaced without taking search down — the deployment question most RAG tutorials skip.</p><div class="chips"><span class="chip">Elasticsearch kNN</span><span class="chip">embeddings</span><span class="chip">zero-downtime</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">RNK</div><h3>Ranking &amp; personalisation</h3><p>Cold-start ranking that scores on quality, location and conversion when you have no interaction history yet — then the path from heuristics to a learned model once the data arrives. Shipped under a 200 ms budget.</p><div class="chips"><span class="chip">cold start</span><span class="chip">ranking</span><span class="chip">latency budgets</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">AGT</div><h3>Agents &amp; RAG</h3><p>LangChain and LangGraph agent loops with tool routing, retrieval grounding and bounded retries. InterviewAI runs adaptive HLD follow-ups against a rubric rather than replaying a fixed question list.</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">OpenAI API</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">DST</div><h3>Distributed backends</h3><p>Java and Spring Boot services, Kafka, multithreading and caching, with 30+ Grafana and Prometheus metrics behind them — because a service you cannot observe at 1.2M concurrent users is a service you do not actually run.</p><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">observability</span></div></div></div>
+      <div class="card"><div class="glare"></div><div class="inner"><div class="ic">TST</div><h3>Test &amp; release automation</h3><p>API security test suites and Kubernetes environment promotion through Dev, Test and Prod in Python with Tavern and Allure — the work that took 60–70% out of release testing time at Oracle.</p><div class="chips"><span class="chip">Python</span><span class="chip">Tavern</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.proj{display:flex;flex-direction:column}
+.proj .bar{height:3px;background:linear-gradient(90deg,var(--red),var(--red-deep))}
+.proj .body{padding:24px;flex:1;display:flex;flex-direction:column;transform:translateZ(24px)}
+.proj .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.proj h3{font-size:19px;font-weight:650;margin:10px 0}
+.proj p{color:var(--mute);font-size:14.6px;flex:1}
+.proj .foot{margin-top:18px}
+.proj .foot a{font-family:var(--mono);font-size:12px;color:var(--red);border-bottom:1px solid transparent;transition:border-color .2s}
+.proj .foot a:hover{border-color:var(--red)}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sechead"><span class="num">03</span><h2>Projects</h2></div>
+    <p class="secsub">Built to learn the hard parts, then kept running because people use them.</p>
+    <div class="pgrid">
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">LLM Agent · 50 users</div><h3>InterviewAI</h3>
+        <p>An AI mock-interview agent that asks <b style="color:var(--white);font-weight:600">adaptive HLD follow-ups</b> based on what you just answered, then scores the answer against a rubric. Not a question bank — it conducts the round.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">OpenAI API</span><span class="chip">RAG</span><span class="chip">embeddings</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/InterviewAI" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">RAG System</div><h3>Customer Support RAG</h3>
+        <p>End-to-end retrieval chatbot with a Streamlit interface, cross-encoder reranking and confidence-gated fallback — plus a <b style="color:var(--white);font-weight:600">behavioural test suite</b> covering refusals, hallucination traps and out-of-scope queries, so regressions surface before users find them.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">embeddings</span><span class="chip">reranking</span><span class="chip">evals</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/CustomerSupportRAGProject" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">Agent</div><h3>Personal Knowledge Agent</h3>
+        <p>A retrieval agent over my own notes and study material — the testbed where I work out chunking, memory and tool routing before any of it goes near something that matters.</p>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">vector store</span><span class="chip">tool use</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/Personal-Knowledge-Agent" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">Classical ML</div><h3>Email &amp; SMS Spam Classifier</h3>
+        <p>Text preprocessing, feature extraction and model comparison on an imbalanced dataset — the exercise that turns precision-versus-recall from a metric you report into a decision you defend.</p>
+        <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">imbalanced data</span></div>
+        <div class="foot"><a href="https://github.com/FirdausJawed/Spam_Classifier" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">ML · Microsoft Engage 2023</div><h3>Movie Recommender</h3>
+        <p>Content-based recommender built with NLP, vectorisation and cosine similarity, deployed on Streamlit — the first recommendation system I built, three years before shipping one in production at Paytm.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">Streamlit</span></div>
+      </div></div>
+      <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
+        <div class="kind">Writing · 10 articles</div><h3>System design mental models</h3>
+        <p>A series on HLD, LLD and database design published in Javarevisited and Level Up Coding — frameworks for solving unseen design questions instead of memorising solutions. Read by engineers preparing for the interviews I sat.</p>
+        <div class="chips"><span class="chip">HLD</span><span class="chip">LLD</span><span class="chip">databases</span></div>
+        <div class="foot"><a data-link="medium" target="_blank" rel="noopener">Read on Medium →</a></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#marq{padding:0;border-bottom:1px solid var(--line);overflow:clip;background:var(--surface);perspective:420px}
+.mrow{display:flex;white-space:nowrap;padding:22px 0;transform:rotateX(16deg);transform-origin:50% 100%}
+.mtrack{display:flex;animation:slide 36s linear infinite;will-change:transform}
+.mtrack span{font-family:var(--mono);font-size:14px;letter-spacing:.08em;color:var(--mute);padding:0 26px;border-right:1px solid var(--line)}
+.mtrack span.hot{color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<section id="marq" aria-hidden="true">
+  <div class="mrow"><div class="mtrack" id="mtrack"></div></div>
+</section>
+
+<style>
+#stack .rows{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.srow{background:var(--surface);display:grid;grid-template-columns:210px 1fr;gap:20px;padding:22px 26px;align-items:start}
+.srow h4{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:500}
+.srow .items{display:flex;flex-wrap:wrap;gap:8px}
+.srow .items span{font-size:14px;color:var(--mute);border:1px solid var(--line);padding:6px 12px;border-radius:6px;background:var(--surface-2)}
+@media(max-width:700px){.srow{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sechead"><span class="num">04</span><h2>Stack</h2></div>
+    <p class="secsub">Grouped the way I actually use it.</p>
+    <div class="rows">
+      <div class="srow"><h4>AI &amp; LLM</h4><div class="items"><span>LLM applications</span><span>RAG</span><span>AI agents</span><span>Prompt engineering</span><span>Embeddings</span><span>Vector search (ES kNN)</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>OpenAI API</span><span>Recommendation systems</span><span>NLP</span><span>Scikit-learn</span><span>Pandas</span></div></div>
+      <div class="srow"><h4>Languages</h4><div class="items"><span>Java</span><span>Python</span><span>C++</span></div></div>
+      <div class="srow"><h4>Backend &amp; data</h4><div class="items"><span>Spring Boot</span><span>Spring Data JPA</span><span>REST APIs</span><span>Microservices</span><span>Kafka</span><span>Multithreading</span><span>Design patterns</span><span>HLD / LLD</span><span>Distributed systems</span></div></div>
+      <div class="srow"><h4>Databases &amp; search</h4><div class="items"><span>Elasticsearch</span><span>MongoDB</span><span>MySQL</span><span>Redis</span></div></div>
+      <div class="srow"><h4>Cloud &amp; DevOps</h4><div class="items"><span>AWS</span><span>OCI</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Grafana</span><span>Prometheus</span><span>OpenLens</span><span>Kibana</span></div></div>
+      <div class="srow"><h4>Testing</h4><div class="items"><span>JUnit</span><span>Mockito</span><span>Tavern</span><span>Allure</span><span>API security testing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#writing .arts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.grp{font-size:12px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.art{background:var(--surface);display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 26px;align-items:center;transition:background .2s}
+.art:hover{background:var(--surface-2)}
+.art h3{font-size:16.5px;font-weight:600;line-height:1.35}
+.art .meta{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:7px;letter-spacing:.06em}
+.art .meta b{color:var(--red);font-weight:500}
+.art .go{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.art:hover .go{color:var(--red)}
+@media(max-width:620px){.art{grid-template-columns:1fr}.art .go{display:none}}
+</style>
+<section class="sec" id="writing">
+  <div class="wrap">
+    <div class="sechead"><span class="num">05</span><h2>Writing</h2></div>
+    <p class="secsub">I've been writing technical posts for two years — the explanations I wanted when I was stuck. Published in <b style="color:var(--white);font-weight:600">Javarevisited</b> and <b style="color:var(--white);font-weight:600">Level Up Coding</b>, read by 530+ followers on Medium.</p>
+    <h3 class="grp">AI engineering</h3>
+    <div class="arts">
+      <a class="art" href="https://medium.com/gitconnected/top-10-ai-engineer-interview-questions-id-prepare-before-any-ai-interview-in-2026-i-78d1284485ee" target="_blank" rel="noopener"><div><h3>Top 10 AI Engineer Interview Questions I'd Prepare Before Any AI Interview in 2026 — I</h3><div class="meta"><b>Level Up Coding</b> · RAG, embeddings, agents</div></div><span class="go">Read →</span></a>
+      <a class="art" href="https://medium.com/gitconnected/top-10-ai-engineer-interview-questions-id-prepare-before-any-ai-interview-in-2026-ii-a0f98f9d319d" target="_blank" rel="noopener"><div><h3>Top 10 AI Engineer Interview Questions I'd Prepare Before Any AI Interview in 2026 — II</h3><div class="meta"><b>Level Up Coding</b> · Part two</div></div><span class="go">Read →</span></a>
+    </div>
+    <h3 class="grp">Java &amp; concurrency</h3>
+    <div class="arts">
+      <a class="art" href="https://medium.com/@firdaus-jawed/most-java-developers-still-dont-understand-project-loom-do-you-bc3ee654387b" target="_blank" rel="noopener"><div><h3>Most Java Developers Still Don't Understand Project Loom. Do you?</h3><div class="meta">Virtual threads · Concurrency</div></div><span class="go">Read →</span></a>
+      <a class="art" href="https://medium.com/gitconnected/top-java-interview-questions-every-sde-1-and-sde-2-should-know-60be5f9df83d" target="_blank" rel="noopener"><div><h3>Java Interview Questions Every SDE-1 and SDE-2 Should Know</h3><div class="meta"><b>Level Up Coding</b> · Interview prep</div></div><span class="go">Read →</span></a>
+    </div>
+    <h3 class="grp">System design</h3>
+    <div class="arts">
+      <a class="art" href="https://medium.com/javarevisited/the-system-design-architecture-framework-how-to-design-any-system-in-an-interview-without-3521c113186b" target="_blank" rel="noopener"><div><h3>The System Design Architecture Framework: How to Design Any System in an Interview</h3><div class="meta"><b>Javarevisited</b> · Architecture</div></div><span class="go">Read →</span></a>
+      <a class="art" href="https://medium.com/gitconnected/the-ultimate-lld-framework-how-to-solve-any-low-level-design-question-without-memorizing-solutions-aa4f2ba7e746" target="_blank" rel="noopener"><div><h3>The Ultimate LLD Framework: How to Solve Any Low-Level Design Question Without Memorizing Solutions</h3><div class="meta"><b>Level Up Coding</b> · Low-level design</div></div><span class="go">Read →</span></a>
+      <a class="art" href="https://medium.com/gitconnected/the-only-hld-mental-model-you-need-and-where-to-actually-study-each-piece-cc9e334a3fc3" target="_blank" rel="noopener"><div><h3>The Only HLD Mental Model You Need (And Where to Actually Study Each Piece)</h3><div class="meta"><b>Level Up Coding</b> · High-level design</div></div><span class="go">Read →</span></a>
+      <a class="art" href="https://medium.com/gitconnected/the-only-database-mental-model-you-need-and-where-to-actually-study-each-piece-aa07f1e0c0be" target="_blank" rel="noopener"><div><h3>The Only Database Mental Model You Need (And Where to Actually Study Each Piece)</h3><div class="meta"><b>Level Up Coding</b> · Databases</div></div><span class="go">Read →</span></a>
+    </div>
+    <h3 class="grp">Career</h3>
+    <div class="arts">
+      <a class="art" href="https://medium.com/@firdaus-jawed/how-i-switched-from-sde1-to-sde2-in-1-5-years-and-doubled-my-ctc-0a2cacb1e751" target="_blank" rel="noopener"><div><h3>How I Switched from SDE-1 to SDE-2 in 1.5 Years</h3><div class="meta">Pinned · Most-read post</div></div><span class="go">Read →</span></a>
+    </div>
+    <a class="btn ghost" data-link="medium" target="_blank" rel="noopener">All articles on Medium →</a>
+  </div>
+</section>
+
+<style>
+#products .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px}
+.prod{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;transition:border-color .25s,transform .25s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.prod:hover{border-color:#3d141b}
+.prod .pin{transform:translateZ(22px);display:flex;flex-direction:column;flex:1}
+.prod .tagr{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.prod h3{font-size:17.5px;font-weight:650;margin:11px 0 10px;line-height:1.25}
+.prod p{color:var(--mute);font-size:14.4px;flex:1}
+.prod .buy{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--red)}
+#credentials .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.cbox h3{font-size:18px;font-weight:650;margin-bottom:6px}
+.cbox .sub{color:var(--mute);font-size:13.5px;font-family:var(--mono);letter-spacing:.04em}
+.cbox ul{margin:16px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.cbox li{margin-bottom:8px}
+.cbox li b{color:var(--white);font-weight:600}
+.gpa{display:inline-flex;align-items:baseline;gap:7px;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--white);border:1px solid var(--red-deep);padding:7px 13px;border-radius:6px}
+.gpa b{color:var(--red);font-size:17px;font-weight:700}
+@media(max-width:800px){#credentials .cgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="sechead"><span class="num">06</span><h2>Digital products</h2></div>
+    <p class="secsub">Four guides I wrote, priced and sold to strangers on Gumroad — which teaches you things about shipping that side projects never do.</p>
+    <div class="pg">
+      <a class="prod" href="https://firdaus367.gumroad.com/l/SDE2InterviewGuide" target="_blank" rel="noopener"><div class="glare"></div><div class="pin">
+        <div class="tagr">Interview strategy</div>
+        <h3>The SDE-1 → SDE-2 Interview Strategy</h3>
+        <p>The playbook behind my own promotion in 1.5 years — what the jump actually tests, and how to prepare for the parts nobody tells you about.</p>
+        <div class="buy">Get it on Gumroad →</div>
+      </div></a>
+      <a class="prod" href="https://firdaus367.gumroad.com/l/JavaInterviewCrashCourse" target="_blank" rel="noopener"><div class="glare"></div><div class="pin">
+        <div class="tagr">Java</div>
+        <h3>A Practical Java Interview Crash Course for Backend Engineers</h3>
+        <p>The Java that backend interviews actually ask about, condensed — collections, concurrency, JVM behaviour and the follow-ups that catch people out.</p>
+        <div class="buy">Get it on Gumroad →</div>
+      </div></a>
+      <a class="prod" href="https://firdaus367.gumroad.com/l/javaandmultithreadingquiz" target="_blank" rel="noopener"><div class="glare"></div><div class="pin">
+        <div class="tagr">Java · Practice</div>
+        <h3>Java &amp; Multithreading Interview Quiz</h3>
+        <p>A self-test for the SDE-1 → SDE-2 band. Multithreading is where most candidates discover their understanding was shallower than they thought.</p>
+        <div class="buy">Get it on Gumroad →</div>
+      </div></a>
+      <a class="prod" href="https://firdaus367.gumroad.com/l/ResumeThatGotMeInterviewCalls" target="_blank" rel="noopener"><div class="glare"></div><div class="pin">
+        <div class="tagr">Template</div>
+        <h3>The ATS-Friendly Resume That Got Me Interview Calls</h3>
+        <p>The editable SDE template behind the résumé on this page — the one that got calls from Flipkart, Oracle and Paytm.</p>
+        <div class="buy">Get it on Gumroad →</div>
+      </div></a>
+    </div>
+    <div style="margin-top:28px"><a class="btn ghost" data-link="gumroad" target="_blank" rel="noopener">Visit the full store →</a></div>
+  </div>
+</section>
+
+<section class="sec" id="credentials">
+  <div class="wrap">
+    <div class="sechead"><span class="num">07</span><h2>Education &amp; achievements</h2></div>
+    <p class="secsub">Electrical engineering by degree, software by choice — and a contest habit that never stopped.</p>
+    <div class="cgrid">
+      <div class="cbox">
+        <h3>B.Tech, Electrical Engineering</h3>
+        <div class="sub">National Institute of Technology, Patna · 2020–2024</div>
+        <span class="gpa">CGPA <b>8.74</b> / 10</span>
+        <ul>
+          <li>Taught myself backend engineering alongside a core-engineering curriculum.</li>
+          <li>Selected for the <b>Microsoft Engage</b> mentorship cohort, 2023.</li>
+        </ul>
+      </div>
+      <div class="cbox">
+        <h3>Competitive programming</h3>
+        <div class="sub">LeetCode · GeeksforGeeks</div>
+        <span class="gpa">Max rating <b>2222</b></span>
+        <ul>
+          <li><b>LeetCode Guardian</b> — top 1% globally, 1,800+ DSA problems solved.</li>
+          <li><b>Global rank 11</b>, GeeksforGeeks Weekly Contest 143.</li>
+          <li><b>Rank 81</b>, LeetCode Biweekly Contest 127.</li>
+        </ul>
+        <div style="margin-top:18px"><a class="btn ghost" style="padding:10px 16px;font-size:13.5px" data-link="leetcode" target="_blank" rel="noopener">LeetCode profile →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{padding:84px 0 70px}
+#contact .two{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.cform{display:grid;gap:14px}
+.field{display:grid;gap:7px}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.field input,.field textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--white);font:inherit;font-size:15px;padding:13px 15px;width:100%;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--red);outline:none}
+.field textarea{resize:vertical;min-height:120px}
+.formmsg{display:none;border:1px solid var(--red-deep);background:rgba(122,12,21,.12);border-radius:8px;padding:16px 18px;font-size:14.5px;color:var(--mute)}
+.formmsg.on{display:block}
+.formmsg b{color:var(--white)}
+.direct{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.drow{background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;transition:background .2s}
+.drow:hover{background:var(--surface-2)}
+.drow>span:first-child{display:grid;gap:4px;min-width:0}
+.drow .k{display:block;font-family:var(--display);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.drow .v{display:block;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.01em;word-break:break-word;line-height:1.3}
+.drow .go{font-family:var(--display);font-size:13px;font-weight:600;color:var(--red);white-space:nowrap;opacity:.75;transition:opacity .2s}
+.drow:hover .go{opacity:1}
+.copybtn{font-family:var(--mono);font-size:11.5px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer;transition:border-color .2s,color .2s}
+.copybtn:hover{border-color:var(--red);color:var(--red)}
+[data-pending]{opacity:.5}
+@media(max-width:860px){#contact .two{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sechead"><span class="num">08</span><h2>Get in touch</h2></div>
+    <p class="secsub">Hiring for an AI Engineer, Forward Deployed Engineer or founding-engineer role? Tell me what you're building and I'll reply with whether I'm the right person for it.</p>
+    <div class="two">
+      <form class="cform" id="cform" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-co">Company / role</label><input id="f-co" name="company" type="text"></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button class="btn red" type="submit" style="cursor:pointer;font-family:inherit">Send message →</button>
+          <button class="copybtn" type="button" id="copymsg">Copy as email text</button>
+        </div>
+        <div class="formmsg" id="formmsg"></div>
+      </form>
+      <div class="direct">
+        <a class="drow" data-link="email" hidden><span><span class="k">Email</span><span class="v" data-slot="email"></span></span><span class="go">Write →</span></a>
+        <a class="drow" data-link="phone" hidden><span><span class="k">Phone</span><span class="v" data-slot="phone"></span></span><span class="go">Call →</span></a>
+        <a class="drow" data-link="linkedin" target="_blank" rel="noopener"><span><span class="k">LinkedIn</span><span class="v">in/firdaus-jawed</span></span><span class="go">Connect →</span></a>
+        <a class="drow" data-link="github" target="_blank" rel="noopener"><span><span class="k">GitHub</span><span class="v">FirdausJawed</span></span><span class="go">Browse →</span></a>
+        <a class="drow" data-link="medium" target="_blank" rel="noopener"><span><span class="k">Medium</span><span class="v">@firdaus-jawed</span></span><span class="go">Read →</span></a>
+        <a class="drow" data-link="leetcode" target="_blank" rel="noopener"><span><span class="k">LeetCode</span><span class="v">peplup_world · Guardian</span></span><span class="go">View →</span></a>
+        <a class="drow" data-link="resume" target="_blank" rel="noopener"><span><span class="k">Résumé</span><span class="v">PDF</span></span><span class="go">Open →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#rwrap{position:fixed;inset:0;z-index:120;display:none}
+#rwrap.on{display:block}
+#rbd{position:absolute;inset:0;background:rgba(5,5,6,.84);backdrop-filter:blur(7px)}
+#rdlg{position:relative;max-width:840px;margin:4vh auto;max-height:92vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.rtop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 30px;background:rgba(11,11,14,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.rtop h3{font-size:17px;font-weight:700}
+.rtop .acts{display:flex;gap:10px;align-items:center}
+.rclose{background:none;border:1px solid var(--line);color:var(--mute);border-radius:7px;width:34px;height:34px;font-size:17px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s;font-family:inherit}
+.rclose:hover{border-color:var(--red);color:var(--red)}
+.rbody{padding:30px 34px 38px}
+.rname{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.rrole{color:var(--red);font-weight:600;font-size:15px;margin-top:3px}
+.rmeta{color:var(--mute);font-size:13.5px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.rmeta a{border-bottom:1px solid var(--line)}
+.rmeta a:hover{color:var(--red);border-color:var(--red)}
+.rsec{margin-top:26px}
+.rsec h4{font-size:11.5px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.rjob{margin-bottom:18px}
+.rjob .l1{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.rjob .l1 b{font-size:15.5px;font-weight:650}
+.rjob .l1 span{font-family:var(--mono);font-size:11.5px;color:var(--mute);white-space:nowrap}
+.rjob .l2{color:var(--mute);font-size:13.5px;margin-top:2px}
+.rjob ul{margin:9px 0 0;padding-left:17px;font-size:14.3px;color:var(--mute)}
+.rjob li{margin-bottom:5px}
+.rjob li b{color:var(--white);font-weight:600}
+.rskill{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:14px;margin-bottom:9px}
+.rskill b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500;padding-top:2px}
+.rskill span{color:var(--mute)}
+@media(max-width:700px){#rdlg{margin:0;max-height:100%;height:100%;border-radius:0;border:0}.rbody{padding:24px 20px 34px}.rtop{padding:16px 20px}.rskill{grid-template-columns:1fr;gap:2px}.rtop .acts .btn{padding:10px 14px;font-size:13px}}
+footer{padding:34px 0 44px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em}
+</style>
+<div id="rwrap" role="dialog" aria-modal="true" aria-label="Résumé">
+  <div id="rbd" data-close></div>
+  <div id="rdlg">
+    <div class="rtop">
+      <h3>Résumé</h3>
+      <div class="acts">
+        <a class="btn red" style="padding:10px 16px;font-size:13.5px" id="rpdf" href="Firdaus_Jawed_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+        <button class="rclose" type="button" data-close aria-label="Close résumé">✕</button>
+      </div>
+    </div>
+    <div class="rbody">
+      <div class="rname">Firdaus Jawed</div>
+      <div class="rrole">Software Engineer</div>
+      <div class="rmeta" id="rcontact"><span>Bengaluru, India</span></div>
+
+      <div class="rsec">
+        <h4>Summary</h4>
+        <p style="color:var(--mute);font-size:14.5px">Software engineer with 2.5 years of experience in backend systems, recommendations, machine learning and LLM applications across Flipkart, Oracle and Paytm. At Paytm, built an LLM-based hotel content pipeline and a recommendation service, and owned the design. Moving into AI Engineer and Forward Deployed Engineer roles to build LLM systems and work with customers.</p>
+      </div>
+
+      <div class="rsec">
+        <h4>Experience</h4>
+        <div class="rjob">
+          <div class="l1"><b>Paytm (One97 Communications) — Software Engineer</b><span>Jul 2026 – Present</span></div>
+          <div class="l2">Bengaluru</div>
+          <ul>
+            <li>Owned <b>HLD and LLD</b> decisions for an <b>LLM content pipeline</b>, guiding implementation of structured hotel records from 3 supplier data types and reducing manual preparation by <b>60% across 30,000 hotels</b>.</li>
+            <li>Integrated the <b>Google Places API</b> to pull reviews for each hotel, covering <b>85%</b> of listed hotels, into the enrichment pipeline.</li>
+            <li>Designed the hotel <b>recommendation and personalisation service</b> and shipped cold-start ranking for launch that scores hotels on quality, location and conversion, with responses under <b>200 ms</b>.</li>
+            <li>Designed the next phase on <b>Elasticsearch dense-vector kNN</b> with <b>Cohere Embed v4</b> embeddings, using <b>blue/green</b> index swaps so models can be upgraded without downtime.</li>
+            <li>Wrote the HLD, one-pager and request-flow diagrams for <b>CTO-level design review</b> of the recommendation system.</li>
+            <li>Built the wishlist backend for hotel search (add, remove, view APIs, grouped by destination), responding in under <b>150 ms</b>.</li>
+            <li>Built PAN capture and 10% TCS collection on international bookings above ₹10 lakh to meet tax compliance.</li>
+            <li>Writes code with AI agents (<b>Cursor</b>, <b>Claude</b>) and owns the problem breakdown, design review, edge cases and testing.</li>
+          </ul>
+        </div>
+        <div class="rjob">
+          <div class="l1"><b>Oracle (Oracle Cloud Infrastructure) — SDE 2</b><span>Jan 2026 – Apr 2026</span></div>
+          <div class="l2">Bengaluru</div>
+          <ul>
+            <li>Automated <b>API security testing</b> and <b>Kubernetes</b> environment promotion (Dev, Test, Prod) in Python with Tavern and Allure, cutting release testing time by <b>60–70%</b>.</li>
+            <li>Used AI-assisted workflows for exception handling and unit tests, reducing debugging time by roughly <b>30–40%</b>.</li>
+          </ul>
+        </div>
+        <div class="rjob">
+          <div class="l1"><b>Flipkart — SDE 1</b><span>Jun 2024 – Dec 2025</span></div>
+          <div class="l2">Bengaluru</div>
+          <ul>
+            <li>Shipped <b>16 recommendation features</b> for parent and child products in Java and Spring Boot with a 20-member team across Flipkart and Shopsy, improving recommendation accuracy by <b>20%</b>.</li>
+            <li>Built <b>5+ REST APIs</b> behind <b>7+ widgets</b> serving <b>2M+ active users</b>.</li>
+            <li>Owned NFR monitoring as POC: added <b>30+ Grafana and Prometheus metrics</b> and managed config changes to keep services stable at <b>1.2M+ concurrent users</b> during sales.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rsec">
+        <h4>Projects &amp; internship</h4>
+        <div class="rjob">
+          <div class="l1"><b>InterviewAI</b><span>Python · LangChain · OpenAI API · RAG</span></div>
+          <ul><li>AI mock-interview agent that asks adaptive <b>HLD</b> follow-ups and scores answers; used by <b>50 users</b>.</li></ul>
+        </div>
+        <div class="rjob">
+          <div class="l1"><b>Movie Recommender — Microsoft Engage</b><span>Apr 2023 – Jun 2023</span></div>
+          <ul><li>Content-based movie recommender using <b>NLP</b>, vectorisation and cosine similarity, deployed on Streamlit.</li></ul>
+        </div>
+      </div>
+
+      <div class="rsec">
+        <h4>Skills</h4>
+        <div class="rskill"><b>AI &amp; LLM</b><span>Machine learning, recommendation systems, NLP, LLM applications, prompt engineering, RAG, AI agents, embeddings, vector search (Elasticsearch kNN), OpenAI API, LangChain, LangGraph, LlamaIndex, Scikit-learn, Pandas</span></div>
+        <div class="rskill"><b>Languages</b><span>Java, Python, C++</span></div>
+        <div class="rskill"><b>Backend &amp; data</b><span>Spring Boot, Spring Data JPA, REST APIs, microservices, Kafka, multithreading, design patterns, system design (HLD/LLD), distributed systems</span></div>
+        <div class="rskill"><b>Databases</b><span>Elasticsearch, MongoDB, MySQL, Redis</span></div>
+        <div class="rskill"><b>Cloud &amp; DevOps</b><span>AWS, OCI, Docker, Kubernetes, CI/CD, Grafana, Prometheus, OpenLens, Kibana</span></div>
+        <div class="rskill"><b>Testing</b><span>JUnit, Mockito, Tavern, Allure, API security testing</span></div>
+      </div>
+
+      <div class="rsec">
+        <h4>Education</h4>
+        <div class="rjob">
+          <div class="l1"><b>National Institute of Technology, Patna — B.Tech, Electrical Engineering</b><span>2020 – 2024</span></div>
+          <div class="l2">CGPA 8.74 / 10</div>
+        </div>
+      </div>
+
+      <div class="rsec">
+        <h4>Achievements</h4>
+        <div class="rjob"><ul style="margin-top:0">
+          <li><b>LeetCode Guardian</b>, max rating <b>2222</b> (top 1% globally); <b>1,800+</b> DSA problems solved.</li>
+          <li>Global rank <b>11</b> in GeeksforGeeks Weekly Contest 143; rank <b>81</b> in LeetCode Biweekly Contest 127.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Firdaus Jawed · Bengaluru</span>
+    <span class="mono">Hand-built · no template, no framework</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS BLOCK. Every link on the page is wired from it.
+   A value left as '' renders as a muted "pending" row instead of
+   a dead link, so nothing on the page ever 404s a recruiter.
+   ============================================================ */
+var CONTACT = {
+  email: 'jawedfirdaus01@gmail.com',
+  phone: '+919065020761'
+};
+var LINKS = {
+  github:   'https://github.com/FirdausJawed',
+  linkedin: 'https://www.linkedin.com/in/firdaus-jawed/',
+  medium:   'https://medium.com/@firdaus-jawed',
+  leetcode: 'https://leetcode.com/u/peplup_world/',
+  resume:   'Firdaus_Jawed_Resume.pdf',
+  gumroad:  'https://firdaus367.gumroad.com/'
+};
+var FORM_ENDPOINT = '';  /* <- Formspree URL: https://formspree.io/f/xxxxxxx */
+
+/* ---------- wire every link from the config above ---------- */
+(function(){
+  function prettyPhone(p){ return p.replace(/^(\+\d{2})(\d{5})(\d{5})$/,'$1 $2 $3'); }
+  document.querySelectorAll('[data-link]').forEach(function(el){
+    var k=el.getAttribute('data-link');
+    var slot=el.querySelector('[data-slot]');
+    if(k==='email'||k==='phone'){
+      var v=CONTACT[k];
+      if(!v){ el.remove(); return; }        // nothing set: drop the row, never show a placeholder
+      el.href=(k==='email'?'mailto:':'tel:')+v;
+      if(slot) slot.textContent=(k==='phone'?prettyPhone(v):v);
+      el.removeAttribute('hidden');
+      return;
+    }
+    var u=LINKS[k];
+    if(!u){ el.remove(); return; }
+    el.href=u;
+  });
+
+  /* Résumé: open the in-page viewer. The PDF stays a real href so right-click
+     "save link as" and middle-click still work on the live site. */
+  var wrap=document.getElementById('rwrap'), lastFocus=null;
+  function openR(e){
+    if(e){e.preventDefault();lastFocus=e.currentTarget;}
+    wrap.classList.add('on');
+    document.body.style.overflow='hidden';
+    var c=wrap.querySelector('.rclose'); c&&c.focus();
+  }
+  function closeR(){
+    wrap.classList.remove('on');
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('a[data-link="resume"]').forEach(function(el){
+    el.removeAttribute('target'); el.addEventListener('click',openR);
+  });
+  wrap.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click',closeR); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&wrap.classList.contains('on')) closeR(); });
+
+  /* contact line inside the viewer, built from the config above */
+  (function(){
+    var line=document.getElementById('rcontact'); if(!line)return;
+    function add(text,href){
+      var n=document.createElement(href?'a':'span');
+      n.textContent=text; if(href){n.href=href;if(/^https?:/.test(href)){n.target='_blank';n.rel='noopener';}}
+      line.appendChild(n);
+    }
+    if(CONTACT.phone) add(CONTACT.phone.replace(/^(\+\d{2})(\d{5})(\d{5})$/,'$1 $2 $3'),'tel:'+CONTACT.phone);
+    if(CONTACT.email) add(CONTACT.email,'mailto:'+CONTACT.email);
+    [['GitHub','github'],['LinkedIn','linkedin'],['Medium','medium'],['LeetCode','leetcode']].forEach(function(p){
+      if(LINKS[p[1]]) add(p[0],LINKS[p[1]]);
+    });
+  })();
+
+  /* Inside an embedded preview the host refuses top-level navigation to the
+     PDF, so say so instead of opening a blocked tab. On a normal domain
+     (not framed) the link behaves as an ordinary PDF link. */
+  var framed=(function(){try{return window.top!==window.self}catch(err){return true}})();
+  var pdf=document.getElementById('rpdf');
+  if(pdf&&framed){
+    pdf.addEventListener('click',function(e){
+      e.preventDefault();
+      if(document.getElementById('rnote'))return;
+      var n=document.createElement('div');
+      n.id='rnote';
+      n.style.cssText='margin:14px 30px 0;padding:12px 15px;border:1px solid var(--red-deep);background:rgba(122,12,21,.12);border-radius:8px;font-size:13.5px;color:var(--mute)';
+      n.innerHTML='The PDF cannot be opened from inside an embedded preview. The full résumé is below, and the download works on the live site.';
+      pdf.closest('.rtop').insertAdjacentElement('afterend',n);
+    });
+  }
+})();
+
+/* ---------- scroll progress ---------- */
+(function(){
+  var bar=document.getElementById('progress'),t=false;
+  function upd(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';t=false;
+  }
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});
+  upd();
+})();
+
+/* ---------- 3D marquee ---------- */
+(function(){
+  var items=['Java','Spring Boot','Python','Kafka','Elasticsearch kNN','LangChain','LangGraph','RAG','OpenAI API','Redis','MongoDB','MySQL','Kubernetes','Docker','AWS','OCI','Grafana','Prometheus','JUnit','Tavern','Allure','C++','Microservices','HLD / LLD'];
+  var hot={'Elasticsearch kNN':1,'LangGraph':1,'RAG':1,'Kafka':1,'OpenAI API':1};
+  var t=document.getElementById('mtrack'),h='';
+  for(var k=0;k<2;k++) items.forEach(function(s){ h+='<span'+(hot[s]?' class="hot"':'')+'>'+s+'</span>'; });
+  t.innerHTML=h;
+})();
+
+/* ---------- custom cursor ---------- */
+(function(){
+  if(matchMedia('(hover:none),(pointer:coarse)').matches)return;
+  var d=document.getElementById('cur'),r=document.getElementById('curr');
+  var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
+  addEventListener('pointermove',function(e){
+    x=e.clientX;y=e.clientY;
+    d.style.transform='translate('+x+'px,'+y+'px)';
+  },{passive:true});
+  (function loop(){ rx+=(x-rx)*.16; ry+=(y-ry)*.16;
+    r.style.transform='translate('+rx+'px,'+ry+'px)'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a,button,.card,.proj,.prod').forEach(function(el){
+    el.addEventListener('pointerenter',function(){r.classList.add('big')});
+    el.addEventListener('pointerleave',function(){r.classList.remove('big')});
+  });
+})();
+
+/* ---------- card tilt + cursor glare ---------- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(matchMedia('(hover:none)').matches)return;
+  document.querySelectorAll('.card,.proj,.prod').forEach(function(el){
+    var g=el.querySelector('.glare');
+    el.addEventListener('pointermove',function(e){
+      var b=el.getBoundingClientRect();
+      var px=(e.clientX-b.left)/b.width, py=(e.clientY-b.top)/b.height;
+      el.style.transform='perspective(900px) rotateY('+((px-.5)*7).toFixed(2)+'deg) rotateX('+((.5-py)*7).toFixed(2)+'deg) translateY(-4px)';
+      if(g){ g.style.setProperty('--gx',(px*100).toFixed(1)+'%'); g.style.setProperty('--gy',(py*100).toFixed(1)+'%'); }
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform=''});
+  });
+})();
+
+/* ---------- portrait: pointer tilt + scroll-linked rotation ---------- */
+(function(){
+  var c=document.getElementById('pcard'), sec=document.getElementById('about');
+  if(!c||!sec)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var tx=0,ty=0,cx=0,cy=0;
+  if(!matchMedia('(hover:none)').matches){
+    sec.addEventListener('pointermove',function(e){
+      var b=c.getBoundingClientRect();
+      tx=((e.clientX-(b.left+b.width/2))/Math.max(b.width,1))*13;
+      ty=((e.clientY-(b.top+b.height/2))/Math.max(b.height,1))*-13;
+    });
+    sec.addEventListener('pointerleave',function(){tx=0;ty=0});
+  }
+  (function loop(){
+    var b=c.getBoundingClientRect();
+    var mid=(b.top+b.height/2-innerHeight/2)/innerHeight;
+    var st=Math.max(-6,Math.min(6,mid*-9));
+    cx+=(tx-cx)*.07; cy+=(ty-cy)*.07;
+    c.style.transform='rotateY('+cx.toFixed(2)+'deg) rotateX('+(cy+st).toFixed(2)+'deg)';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- magnetic buttons ---------- */
+(function(){
+  if(matchMedia('(hover:none)').matches)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.17).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)';
+    });
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+})();
+
+/* ---------- hero: WebGL neural lattice (nodes + edges), canvas-2D fallback ---------- */
+(function(){
+  var cv=document.getElementById('gl');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var small=matchMedia('(max-width:700px)').matches;
+  var N=small?90:170, LINK=small?.52:.44;
+
+  var nd=[];
+  for(var i=0;i<N;i++){
+    var u=Math.random()*2-1, th=Math.random()*Math.PI*2, rr=Math.pow(Math.random(),.42), s=Math.sqrt(1-u*u);
+    nd.push([rr*s*Math.cos(th)*1.55, rr*u*0.92, rr*s*Math.sin(th)*1.55]);
+  }
+  var pts=new Float32Array(N*3);
+  nd.forEach(function(p,i){pts[i*3]=p[0];pts[i*3+1]=p[1];pts[i*3+2]=p[2];});
+  var ed=[],MAXE=small?260:620;
+  outer: for(var a=0;a<N;a++){
+    for(var b=a+1;b<N;b++){
+      var dx=nd[a][0]-nd[b][0],dy=nd[a][1]-nd[b][1],dz=nd[a][2]-nd[b][2];
+      if(dx*dx+dy*dy+dz*dz < LINK*LINK){
+        ed.push(nd[a][0],nd[a][1],nd[a][2],nd[b][0],nd[b][1],nd[b][2]);
+        if(ed.length/6>=MAXE) break outer;
+      }
+    }
+  }
+  var lines=new Float32Array(ed);
+  var mx=0,my=0,tmx=0,tmy=0;
+  addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){
+    var dpr=Math.min(devicePixelRatio||1,2);
+    cv.width=Math.max(1,Math.round(cv.clientWidth*dpr));
+    cv.height=Math.max(1,Math.round(cv.clientHeight*dpr));
+    return dpr;
+  }
+  var gl=null;
+  try{ gl=cv.getContext('webgl',{alpha:true,antialias:true}); }catch(e){}
+
+  if(gl){
+    var DPR=Math.min(devicePixelRatio||1,2);
+    var vs='attribute vec3 p;uniform float t;uniform vec2 m;uniform float a;varying float d;'+
+      'void main(){float c=cos(t+m.x*1.1),s=sin(t+m.x*1.1);'+
+      'vec3 q=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c);'+
+      'float c2=cos(m.y*0.55),s2=sin(m.y*0.55);'+
+      'q=vec3(q.x,q.y*c2-q.z*s2,q.y*s2+q.z*c2);'+
+      'float z=q.z+3.1;d=clamp((3.7-z)/2.4,0.0,1.0);'+
+      'gl_Position=vec4(q.x/(z*a),q.y/z,0.0,1.0);'+
+      'gl_PointSize=(1.4+d*3.2)*'+DPR.toFixed(2)+';}';
+    var fs='precision mediump float;varying float d;uniform float pt;'+
+      'void main(){float al;'+
+      'if(pt>0.5){vec2 u=gl_PointCoord-0.5;float l=dot(u,u);if(l>0.25)discard;'+
+      'al=smoothstep(0.25,0.02,l)*(0.26+d*0.74);}else{al=0.05+d*0.30;}'+
+      'vec3 col=mix(vec3(0.40,0.05,0.08),vec3(1.0,0.19,0.25),d);'+
+      'col=mix(col,vec3(1.0),pow(d,5.0)*0.7);'+
+      'gl_FragColor=vec4(col,al);}';
+    function sh(ty,src){var o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ gl=null; }
+    else{
+      gl.useProgram(pr);
+      var bN=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bN); gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW);
+      var bL=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bL); gl.bufferData(gl.ARRAY_BUFFER,lines,gl.STATIC_DRAW);
+      var loc=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc);
+      var uT=gl.getUniformLocation(pr,'t'),uM=gl.getUniformLocation(pr,'m'),
+          uA=gl.getUniformLocation(pr,'a'),uP=gl.getUniformLocation(pr,'pt');
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+      var t0=performance.now(),running=true;
+      function frame(now){
+        if(!running)return;
+        size(); gl.viewport(0,0,cv.width,cv.height);
+        gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+        mx+=(tmx-mx)*.045; my+=(tmy-my)*.045;
+        gl.uniform1f(uT,reduce?0.6:(now-t0)/11000);
+        gl.uniform2f(uM,mx,my);
+        gl.uniform1f(uA,Math.max(.55,cv.clientWidth/Math.max(1,cv.clientHeight))/1.4);
+        gl.bindBuffer(gl.ARRAY_BUFFER,bL); gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+        gl.uniform1f(uP,0.0); gl.drawArrays(gl.LINES,0,lines.length/3);
+        gl.bindBuffer(gl.ARRAY_BUFFER,bN); gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+        gl.uniform1f(uP,1.0); gl.drawArrays(gl.POINTS,0,N);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(en){
+            if(en.isIntersecting){ if(!running){running=true;requestAnimationFrame(frame);} }
+            else running=false;
+          });
+        },{threshold:0}).observe(cv);
+      }
+    }
+  }
+
+  if(!gl){
+    var ctx=cv.getContext('2d'); if(!ctx)return;
+    function f2(now){
+      var dpr=size(); ctx.setTransform(dpr,0,0,dpr,0,0);
+      var w=cv.clientWidth,h=cv.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      var ang=reduce?0.6:now/11000,c=Math.cos(ang),s=Math.sin(ang);
+      mx+=(tmx-mx)*.045;
+      function proj(p){
+        var rx=p[0]*c-p[2]*s, rz=p[0]*s+p[2]*c, zz=rz+3.1;
+        return [w/2+(rx/zz)*w*0.33-mx*24, h/2+(p[1]/zz)*h*0.5, Math.max(0,Math.min(1,(3.7-zz)/2.4))];
+      }
+      ctx.lineWidth=1;
+      for(var i=0;i<lines.length;i+=6){
+        var A=proj([lines[i],lines[i+1],lines[i+2]]), B=proj([lines[i+3],lines[i+4],lines[i+5]]);
+        var d=(A[2]+B[2])/2;
+        ctx.strokeStyle='rgba('+Math.round(102+153*d)+','+Math.round(13+35*d)+','+Math.round(20+45*d)+','+(0.05+d*0.28)+')';
+        ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();
+      }
+      for(var k=0;k<N;k++){
+        var P=proj([pts[k*3],pts[k*3+1],pts[k*3+2]]),r=1+P[2]*2.2;
+        ctx.fillStyle='rgba('+Math.round(102+153*P[2])+','+Math.round(13+35*P[2])+','+Math.round(20+45*P[2])+','+(0.26+P[2]*0.7)+')';
+        ctx.beginPath();ctx.arc(P[0],P[1],r,0,6.2832);ctx.fill();
+      }
+      requestAnimationFrame(f2);
+    }
+    requestAnimationFrame(f2);
+  }
+})();
+
+/* ---------- contact form ---------- */
+(function(){
+  var form=document.getElementById('cform'), out=document.getElementById('formmsg');
+  function addr(){ return CONTACT.email || 'the email address in CONTACT.email'; }
+  function compose(){
+    var d=new FormData(form);
+    return 'To: '+addr()+'\nSubject: Role enquiry from '+(d.get('name')||'')+
+      (d.get('company')?' ('+d.get('company')+')':'')+
+      '\n\n'+(d.get('message')||'')+'\n\n— '+(d.get('name')||'')+'\n'+(d.get('email')||'');
+  }
+  function say(html){ out.innerHTML=html; out.classList.add('on'); }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ say('<b>Check the form.</b> Name, a valid email and a message are all required.'); return; }
+    if(!FORM_ENDPOINT){
+      say('<b>The form backend is not connected yet.</b> Until it is, use “Copy as email text” and send it to <b>'+addr()+'</b> — or click the email row on the right.');
+      return;
+    }
+    var btn=form.querySelector('button[type=submit]');
+    btn.disabled=true; btn.textContent='Sending…';
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status);
+        form.reset(); say('<b>Message delivered.</b> Expect a reply within a day or two.'); })
+      .catch(function(err){ say('<b>That did not send ('+err.message+').</b> Use “Copy as email text” and write to '+addr()+' directly.'); })
+      .finally(function(){ btn.disabled=false; btn.textContent='Send message →'; });
+  });
+
+  document.getElementById('copymsg').addEventListener('click',function(){
+    var b=this;
+    try{
+      navigator.clipboard.writeText(compose()).then(function(){
+        b.textContent='Copied'; setTimeout(function(){b.textContent='Copy as email text';},1800);
+      },function(){ say('<b>Copy was blocked by the browser.</b> Write to '+addr()+' directly.'); });
+    }catch(e){ say('<b>Copy is unavailable here.</b> Write to '+addr()+' directly.'); }
+  });
+})();
+</script>
+</body>
+</html>
