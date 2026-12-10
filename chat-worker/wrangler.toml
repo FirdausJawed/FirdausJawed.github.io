@@ -1,0 +1,10 @@
+name = "firdaus-chat"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Workers AI through a binding: no API key exists anywhere in this deployment.
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true

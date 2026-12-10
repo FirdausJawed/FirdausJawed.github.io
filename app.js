@@ -28,6 +28,10 @@ var LINKS = {
    Replace this value with a new key from web3forms.com to rotate it. */
 var FORM_KEY = '43e0b9bc-2d57-4640-b54b-0176eb0d084f';
 
+/* Portfolio assistant endpoint (Cloudflare Worker). Empty = widget hidden.
+   The worker holds no secrets and only accepts requests from this site's origin. */
+var CHAT_ENDPOINT = '';
+
 /* ---------- wire every link from the config above ---------- */
 (function(){
   function prettyPhone(p){ return p.replace(/^(\+\d{2})(\d{5})(\d{5})$/,'$1 $2 $3'); }
@@ -151,6 +155,130 @@ var FORM_KEY = '43e0b9bc-2d57-4640-b54b-0176eb0d084f';
     addEventListener('resize',sync,{passive:true});
     sync();
   });
+})();
+
+/* ---------- portfolio assistant widget ----------
+   Every string from the network is rendered through text nodes; the only
+   formatting honoured is "- " bullets and **bold**, built as DOM elements.
+   Source links are accepted only if they are https. */
+(function(){
+  if(!CHAT_ENDPOINT) return;
+  var MAX_LEN=600, history=[], busy=false, opened=false, lastFocus=null;
+  var SUGGEST=['How strong is Firdaus’s Java experience?','What has she built with LLMs?','What did she do at Paytm?','Is she open to new roles?'];
+
+  function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+  function face(){ var f=el('span','ab-face'); f.appendChild(el('i')); f.appendChild(el('i')); f.setAttribute('aria-hidden','true'); return f; }
+
+  // launcher
+  var launch=el('button','ab-launch'); launch.type='button';
+  launch.setAttribute('aria-label','Ask the portfolio assistant about Firdaus');
+  launch.setAttribute('aria-expanded','false'); launch.appendChild(face());
+  var tip=el('span','ab-tip','Ask me about Firdaus');
+
+  // panel
+  var panel=el('section','ab-panel'); panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','Portfolio assistant');
+  var head=el('header','ab-head'); head.appendChild(face());
+  var ttl=el('div'); ttl.appendChild(el('b',null,'Ask about Firdaus')); ttl.appendChild(el('small',null,'AI assistant · answers from her résumé and writing'));
+  head.appendChild(ttl);
+  var x=el('button','ab-x','✕'); x.type='button'; x.setAttribute('aria-label','Close assistant'); head.appendChild(x);
+  var log=el('div','ab-log'); log.setAttribute('aria-live','polite');
+  var foot=el('div','ab-foot'), row=el('div','ab-row');
+  var input=el('textarea','ab-in'); input.rows=1; input.maxLength=MAX_LEN; input.placeholder='Ask about her experience, skills or projects…';
+  input.setAttribute('aria-label','Your question');
+  var send=el('button','ab-send','↑'); send.type='button'; send.setAttribute('aria-label','Send question');
+  row.appendChild(input); row.appendChild(send); foot.appendChild(row);
+  foot.appendChild(el('div','ab-note','AI-generated from Firdaus’s public profile · may be imperfect'));
+  panel.appendChild(head); panel.appendChild(log); panel.appendChild(foot);
+  document.body.appendChild(launch); document.body.appendChild(tip); document.body.appendChild(panel);
+
+  function rich(container,text){
+    var lines=String(text).split(/\n+/), list=null;
+    lines.forEach(function(line){
+      var t=line.trim(); if(!t){ list=null; return; }
+      var bullet=/^[-*•]\s+/.test(t);
+      var target;
+      if(bullet){ if(!list){ list=el('ul'); container.appendChild(list); } target=el('li'); list.appendChild(target); t=t.replace(/^[-*•]\s+/,''); }
+      else { list=null; target=el('p'); container.appendChild(target); }
+      t.split(/(\*\*[^*]+\*\*)/).forEach(function(part){
+        if(/^\*\*[^*]+\*\*$/.test(part)) target.appendChild(el('strong',null,part.slice(2,-2)));
+        else if(part) target.appendChild(document.createTextNode(part));
+      });
+    });
+  }
+  function scroll(){ log.scrollTop=log.scrollHeight; }
+  function bot(text,sources){
+    var m=el('div','ab-msg ab-bot'); rich(m,text);
+    if(Array.isArray(sources)&&sources.length){
+      var s=el('div','ab-src');
+      sources.slice(0,3).forEach(function(src){
+        if(!src||typeof src.title!=='string') return;
+        var u=typeof src.url==='string'&&/^https:\/\//.test(src.url)?src.url:null;
+        var a=el(u?'a':'span',null,src.title.slice(0,60));
+        if(u){ a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; }
+        s.appendChild(a);
+      });
+      if(s.childNodes.length) m.appendChild(s);
+    }
+    log.appendChild(m); scroll();
+  }
+  function me(text){ log.appendChild(el('div','ab-msg ab-me',text)); scroll(); }
+  function err(text){ log.appendChild(el('div','ab-msg ab-err',text)); scroll(); }
+
+  function intro(){
+    bot('Hi! I’m an AI assistant trained on Firdaus’s résumé, projects and writing. Ask me anything about her experience — I’ll answer with specifics.');
+    var sg=el('div','ab-sugg');
+    SUGGEST.forEach(function(q){ var b=el('button',null,q); b.type='button'; b.addEventListener('click',function(){ sg.remove(); ask(q); }); sg.appendChild(b); });
+    log.appendChild(sg);
+  }
+
+  function setBusy(v){ busy=v; send.disabled=v; input.disabled=v; }
+  function ask(q){
+    q=String(q||'').trim().slice(0,MAX_LEN);
+    if(!q||busy) return;
+    var sg=log.querySelector('.ab-sugg'); if(sg) sg.remove();
+    me(q); input.value=''; grow(); setBusy(true);
+    var typing=el('div','ab-typing'); typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
+    log.appendChild(typing); scroll();
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var timer=setTimeout(function(){ ctl&&ctl.abort(); },25000);
+    fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:q,history:history.slice(-6)}),signal:ctl?ctl.signal:undefined})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
+      .then(function(res){
+        typing.remove();
+        if(!res.ok||typeof res.j.reply!=='string'){
+          err(typeof res.j.error==='string'?res.j.error.slice(0,240):'Something went wrong. Please try again.');
+          return;
+        }
+        bot(res.j.reply,res.j.sources);
+        history.push({role:'user',content:q},{role:'assistant',content:res.j.reply.slice(0,1200)});
+        if(history.length>12) history=history.slice(-12);
+      })
+      .catch(function(e){
+        typing.remove();
+        err(e&&e.name==='AbortError'?'That took too long. Please try again.':'Couldn’t reach the assistant. Check your connection and try again.');
+      })
+      .finally(function(){ clearTimeout(timer); setBusy(false); input.focus(); });
+  }
+
+  function grow(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; }
+  function open(){
+    lastFocus=document.activeElement;
+    panel.classList.add('on'); launch.classList.add('hidden'); launch.setAttribute('aria-expanded','true');
+    if(!opened){ opened=true; intro(); }
+    setTimeout(function(){ input.focus(); },60);
+  }
+  function close(){
+    panel.classList.remove('on'); launch.classList.remove('hidden'); launch.setAttribute('aria-expanded','false');
+    (lastFocus&&lastFocus.focus?lastFocus:launch).focus();
+  }
+
+  launch.addEventListener('click',open);
+  x.addEventListener('click',close);
+  send.addEventListener('click',function(){ ask(input.value); });
+  input.addEventListener('input',grow);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(input.value); } });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&panel.classList.contains('on')) close(); });
 })();
 
 /* ---------- scroll progress ---------- */
