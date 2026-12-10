@@ -30,7 +30,7 @@ var FORM_KEY = '43e0b9bc-2d57-4640-b54b-0176eb0d084f';
 
 /* Portfolio assistant endpoint (Cloudflare Worker). Empty = widget hidden.
    The worker holds no secrets and only accepts requests from this site's origin. */
-var CHAT_ENDPOINT = '';
+var CHAT_ENDPOINT = 'https://firdaus-chat.jawedfirdaus01.workers.dev/chat';
 
 /* ---------- wire every link from the config above ---------- */
 (function(){
