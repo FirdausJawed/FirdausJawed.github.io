@@ -52,9 +52,53 @@
   </div>
 </section>
 
+<section class="sec alt" id="code">
+  <div class="wrap">
+    <div class="sechead"><span class="num">02</span><h2>The zero-downtime bit</h2></div>
+    <p class="secsub">Swapping an embedding model means rebuilding the whole index. Done naively, search is down while it rebuilds. The alias indirection is what makes it survivable.</p>
+    <div class="codewin">
+      <div class="cwtop">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="cwtabs" role="tablist">
+          <button class="cwtab" role="tab" aria-selected="true" data-pane="p1">kNN query</button>
+          <button class="cwtab" role="tab" aria-selected="false" data-pane="p2">Blue/green swap</button>
+        </span>
+      </div>
+      <div class="cwbody">
+<pre id="p1"><span class="c">// retrieve the nearest hotels to a query vector, filtered by city</span>
+<span class="k">POST</span> /hotels_live/_search
+{
+  <span class="s">"knn"</span>: {
+    <span class="s">"field"</span>: <span class="s">"description_vector"</span>,
+    <span class="s">"query_vector"</span>: [ <span class="c">/* Cohere Embed v4 output */</span> ],
+    <span class="s">"k"</span>: <span class="n">50</span>,
+    <span class="s">"num_candidates"</span>: <span class="n">500</span>,
+    <span class="s">"filter"</span>: { <span class="s">"term"</span>: { <span class="s">"city"</span>: <span class="s">"bengaluru"</span> } }
+  },
+  <span class="s">"size"</span>: <span class="n">20</span>
+}</pre>
+<pre id="p2" hidden><span class="c">// 1. build the new index alongside the live one, under a new name</span>
+<span class="k">PUT</span> /hotels_v5   <span class="c">// dims change with the embedding model</span>
+
+<span class="c">// 2. backfill, verify recall offline, then move the alias atomically</span>
+<span class="k">POST</span> /_aliases
+{
+  <span class="s">"actions"</span>: [
+    { <span class="s">"remove"</span>: { <span class="s">"index"</span>: <span class="s">"hotels_v4"</span>, <span class="s">"alias"</span>: <span class="s">"hotels_live"</span> } },
+    { <span class="s">"add"</span>:    { <span class="s">"index"</span>: <span class="s">"hotels_v5"</span>, <span class="s">"alias"</span>: <span class="s">"hotels_live"</span> } }
+  ]
+}
+<span class="c">// the swap is atomic: no request ever sees an empty index,</span>
+<span class="c">// and v4 stays on disk as the rollback.</span></pre>
+      </div>
+      <div class="cwcap">The service only ever talks to the <code style="color:var(--red)">hotels_live</code> alias, so the model upgrade is one API call and the rollback is the same call reversed.</div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="projects">
   <div class="wrap">
-    <div class="sechead"><span class="num">02</span><h2>Projects</h2></div>
+    <div class="sechead"><span class="num">03</span><h2>Projects</h2></div>
     <p class="secsub">Built to learn the hard parts, then kept running because people use them.</p>
     <div class="pgrid">
       <div class="proj"><div class="glare"></div><div class="bar"></div><div class="body">
@@ -88,6 +132,21 @@
       </div></div>
     </div>
     <a class="more" href="index.html#contact">Talk to me about this work →</a>
+  </div>
+</section>
+
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sechead"><span class="num">04</span><h2>Stack</h2></div>
+    <p class="secsub">Grouped the way I actually use it.</p>
+    <div class="rows">
+      <div class="srow"><h4>AI &amp; LLM</h4><div class="items"><span>LLM applications</span><span>RAG</span><span>AI agents</span><span>Prompt engineering</span><span>Embeddings</span><span>Vector search (ES kNN)</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>OpenAI API</span><span>Recommendation systems</span><span>NLP</span><span>Scikit-learn</span><span>Pandas</span></div></div>
+      <div class="srow"><h4>Languages</h4><div class="items"><span>Java</span><span>Python</span><span>C++</span></div></div>
+      <div class="srow"><h4>Backend &amp; data</h4><div class="items"><span>Spring Boot</span><span>Spring Data JPA</span><span>REST APIs</span><span>Microservices</span><span>Kafka</span><span>Multithreading</span><span>Design patterns</span><span>HLD / LLD</span><span>Distributed systems</span></div></div>
+      <div class="srow"><h4>Databases &amp; search</h4><div class="items"><span>Elasticsearch</span><span>MongoDB</span><span>MySQL</span><span>Redis</span></div></div>
+      <div class="srow"><h4>Cloud &amp; DevOps</h4><div class="items"><span>AWS</span><span>OCI</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Grafana</span><span>Prometheus</span><span>OpenLens</span><span>Kibana</span></div></div>
+      <div class="srow"><h4>Testing</h4><div class="items"><span>JUnit</span><span>Mockito</span><span>Tavern</span><span>Allure</span><span>API security testing</span></div></div>
+    </div>
   </div>
 </section>
 
