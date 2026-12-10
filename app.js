@@ -107,25 +107,6 @@ var FORM_KEY = '';
   }
 })();
 
-/* ---------- impact meters: correct at rest, grow once on first view ---------- */
-(function(){
-  var fills=document.querySelectorAll('.meter .fill');
-  if(!fills.length)return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  if(!('IntersectionObserver' in window))return;      // widths already correct in markup
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(en){
-      if(!en.isIntersecting)return;
-      var el=en.target, target=el.style.width;
-      el.style.transition='none'; el.style.width='0';
-      void el.offsetWidth;                            // force the reflow before restoring
-      el.style.transition=''; el.style.width=target;
-      io.unobserve(el);
-    });
-  },{threshold:.35});
-  fills.forEach(function(f){ io.observe(f); });
-})();
-
 /* ---------- project accordion: one open at a time, first open at rest ---------- */
 (function(){
   var items=document.querySelectorAll('.accitem');
@@ -170,19 +151,6 @@ var FORM_KEY = '';
     });
     addEventListener('resize',sync,{passive:true});
     sync();
-  });
-})();
-
-/* ---------- code window tabs ---------- */
-(function(){
-  var tabs=document.querySelectorAll('.cwtab');
-  if(!tabs.length)return;
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      var win=tab.closest('.codewin');
-      win.querySelectorAll('.cwtab').forEach(function(t){ t.setAttribute('aria-selected', t===tab?'true':'false'); });
-      win.querySelectorAll('.cwbody pre').forEach(function(p){ p.hidden = (p.id!==tab.getAttribute('data-pane')); });
-    });
   });
 })();
 
